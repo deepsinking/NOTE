@@ -1,0 +1,40 @@
+# Profile Enhancement Merge Template for Clash Verge
+# 说明：为 agy (Antigravity CLI) 单独建一个「只含已实测可用美国节点」的 fallback 组，
+#       避免 🚀节点选择 / 🇺🇸美国节点 自动切到被 Google 判定地区不符的节点。
+# 回滚：把本文件换回 profiles/Merge.yaml.bak.* 即可。
+
+profile:
+  store-selected: true
+
+dns:
+  use-system-hosts: false
+
+prepend-proxy-groups:
+  - name: 🛡AGY
+    # fallback：按顺序取第一个健康节点，只有它挂了才顺位切换（顺序即优先级）
+    type: fallback
+    proxies:
+      - '🇺🇸美国07-0.1倍 | 电信联通移动推荐'
+      - '🇺🇸美国06-0.1倍 | 电信联通移动推荐'
+      - '🇺🇸美国05-0.1倍 | 电信联通移动推荐'
+      - '🇺🇸美国圣何塞06-0.1倍'
+      - '🇺🇸美国圣何塞07-0.1倍'
+      - '🇺🇸美国圣何塞06 | 三网推荐'
+      - '🇺🇸美国圣何塞07 | 三网推荐'
+      - '🇺🇸美国圣何塞05-0.1倍'
+      - '🇺🇸美国圣何塞05 | 三网推荐'
+    url: https://cp.cloudflare.com/generate_204
+    interval: 60
+    lazy: false
+
+prepend-rules:
+  # agy / Antigravity 相关域名，全部走固定白名单组
+  - DOMAIN-SUFFIX,daily-cloudcode-pa.googleapis.com,🛡AGY
+  - DOMAIN-SUFFIX,daily-cloudcode-pa.sandbox.googleapis.com,🛡AGY
+  - DOMAIN-SUFFIX,cloudcode-pa.googleapis.com,🛡AGY
+  - DOMAIN-SUFFIX,cloudaicompanion.googleapis.com,🛡AGY
+  - DOMAIN-SUFFIX,aicode.googleapis.com,🛡AGY
+  - DOMAIN-SUFFIX,generativelanguage.googleapis.com,🛡AGY
+  - DOMAIN-SUFFIX,antigravity.google,🛡AGY
+  # token 刷新也走同一出口，避免地区不一致被要求重新登录
+  - DOMAIN-SUFFIX,oauth2.googleapis.com,🛡AGY
